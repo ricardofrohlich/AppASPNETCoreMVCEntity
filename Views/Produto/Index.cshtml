@@ -1,0 +1,54 @@
+@model IEnumerable<AppASPNETCoreMVCEntity.Models.Produto>
+
+@{
+    ViewData["Title"] = "Cadastro de produto";
+}
+
+<h1>Cadastrondo um produto</h1>
+
+<p>
+    <a asp-action="Create">Adicionar um produto</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nome)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Descricao)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Preco)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DataCadastro)
+            </th>
+            <th>
+                Categoria
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.Nome)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Descricao)
+                </td>
+                <td>@item.Preco.ToString("C", new System.Globalization.CultureInfo("pt-BR"))</td>
+                <td>@item.DataCadastro.ToString("dd/MM/yyyy")</td>
+                <td>@item.Categoria?.Nome</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Detalhes</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Deletar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

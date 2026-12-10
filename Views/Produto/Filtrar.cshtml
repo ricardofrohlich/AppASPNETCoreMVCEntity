@@ -1,0 +1,34 @@
+﻿@using AppASPNETCoreMVCEntity.ViewModel
+@model ProdutoFiltroViewModel
+
+<form asp-action="Filtrar" method="get" class="row g-2 mb-3">
+    <div class="col">
+        <input asp-for="PrecoMin" class="form-control"
+               placeholder="Preço mínimo" />
+    </div>
+    <div class="col">
+        <input asp-for="PrecoMax" class="form-control"
+               placeholder="Preço máximo" />
+    </div>
+    <div class="col">
+        <input asp-for="NomeCategoria" class="form-control"
+               placeholder="Categoria" />
+    </div>
+    <div class="col">
+        <input asp-for="NomeProduto" class="form-control"
+               placeholder="Produto" />
+    </div>
+    <div class="col"><button class="btn btn-primary">Buscar</button></div>
+</form>
+ 
+<p>@Model.Resultados.Count produto(s) encontrado(s)</p>
+<table class="table">
+    @foreach (var p in Model.Resultados)
+    {
+        <tr>
+            <td>@p.Nome</td>
+            <td>@p.Categoria?.Nome</td>
+            <td>@p.Preco.ToString("C")</td>
+        </tr>
+    }
+</table>

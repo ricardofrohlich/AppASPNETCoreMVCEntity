@@ -1,0 +1,25 @@
+﻿@model Categoria
+@{
+    ViewData["Title"] = Model.Nome;
+}
+ 
+<h1>@Model.Nome</h1>
+ 
+@if (!Model.Produtos.Any())
+{
+    <p>Nenhum produto nesta categoria.</p>
+}
+else
+{
+    <table class="table">
+        <tr><th>Produto</th><th>Preço</th><th>Cadastro</th></tr>
+        @foreach (var p in Model.Produtos)
+        {
+            <tr>
+                <td>@p.Nome</td>
+                <td>@p.Preco.ToString("C")</td>
+                <td>@p.DataCadastro.ToString("dd/MM/yyyy")</td>
+            </tr>
+        }
+    </table>
+}
