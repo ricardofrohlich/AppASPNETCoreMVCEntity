@@ -75,6 +75,7 @@ public class ProdutoController : Controller
     }
 
     // GET: PRODUTOS/Edit/5
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -115,7 +116,7 @@ public class ProdutoController : Controller
             _context.Categorias, "Id", "Nome", produto.CategoriaId);
         return View(produto);
     }
-
+    [Authorize(Roles = "Admin")]
     // GET: PRODUTOS/Delete/5
     public async Task<IActionResult> Delete(int? id)
     {

@@ -4,11 +4,15 @@
     ViewData["Title"] = "Cadastro de produto";
 }
 
-<h1>Cadastrondo um produto</h1>
+<h1>Cadastrando um produto</h1>
 
-<p>
-    <a asp-action="Create">Adicionar um produto</a>
-</p>
+@if (User.IsInRole("Admin"))
+{
+    <p>
+        <a asp-action="Create">Adicionar um produto</a>
+    </p>
+
+}
 <table class="table">
     <thead>
         <tr>

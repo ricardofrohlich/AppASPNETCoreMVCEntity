@@ -1,0 +1,48 @@
+@model AppASPNETCoreMVCEntity.ViewModel.UsuarioViewModel
+
+@{
+    ViewData["Title"] = "Excluir usuário";
+}
+
+<h1>Excluir usuário</h1>
+
+<div class="alert alert-warning">
+    Tem certeza de que deseja excluir este usuário?
+    Esta operação não poderá ser desfeita.
+</div>
+
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Nome de usuário</dt>
+    <dd class="col-sm-9">@Model.UserName</dd>
+
+    <dt class="col-sm-3">E-mail</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+
+    <dt class="col-sm-3">Papéis</dt>
+    <dd class="col-sm-9">
+        @if (Model.PapeisSelecionados.Any())
+        {
+            @string.Join(", ", Model.PapeisSelecionados)
+        }
+        else
+        {
+            <span>Sem papéis atribuídos</span>
+        }
+    </dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">
+        Confirmar exclusão
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>

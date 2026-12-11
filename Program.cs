@@ -7,7 +7,7 @@ namespace AppASPNETCoreMVCEntity
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -21,10 +21,12 @@ namespace AppASPNETCoreMVCEntity
                 options.SignIn.RequireConfirmedAccount = false; //sem email de confirmaçao
                 options.Password.RequireNonAlphanumeric = false;
             })
+                .AddRoles<IdentityRole>() //estou adicionando e ligando os papéis aos usuários
                 .AddEntityFrameworkStores<Contexto>();
             builder.Services.AddScoped<ICategoriaService, CategoriaService>();
             builder.Services.AddScoped<IProdutoService, ProdutoService>();
             var app = builder.Build();
+            await SeedIdentity.CriarAsync(app.Services); // criar uma classe SeedIdentity -> estárica que vai ter os apeis que eu preciso
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

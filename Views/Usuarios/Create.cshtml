@@ -1,0 +1,78 @@
+@model AppASPNETCoreMVCEntity.ViewModel.UsuarioViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar usuário";
+}
+
+<h1>Cadastrar usuário</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="UserName" class="form-label"></label>
+                <input asp-for="UserName" class="form-control" />
+                <span asp-validation-for="UserName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Senha" class="form-label"></label>
+                <input asp-for="Senha" type="password"
+                       class="form-control" />
+                <span asp-validation-for="Senha"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Papéis do usuário</label>
+
+                @foreach (var papel in Model.PapeisDisponiveis)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="PapeisSelecionados"
+                               value="@papel"
+                               id="papel_@papel"
+                               checked="@(Model.PapeisSelecionados.Contains(papel))" />
+
+                        <label class="form-check-label"
+                               for="papel_@papel">
+                            @papel
+                        </label>
+                    </div>
+                }
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Cadastrar
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Voltar
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

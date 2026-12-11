@@ -1,6 +1,7 @@
-﻿using AppASPNETCoreMVCEntity.Models;
+using AppASPNETCoreMVCEntity.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using AppASPNETCoreMVCEntity.ViewModel;
 
 namespace AppASPNETCoreMVCEntity.Data
 {
@@ -15,5 +16,6 @@ namespace AppASPNETCoreMVCEntity.Data
             base.OnModelCreating(modelBuilder); //obrigatório quando usarmos o Identity
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(Contexto).Assembly); //aplica todas configuraçoes em uma linha
         }
+        public DbSet<AppASPNETCoreMVCEntity.ViewModel.UsuarioViewModel> UsuarioViewModel { get; set; } = default!;
     }
 }
